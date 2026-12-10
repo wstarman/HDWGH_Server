@@ -79,6 +79,7 @@ app.get("/", (_, res) => {
 });
 
 app.post("/new_game", async (req, res) => {
+    console.log("Start a new game...")
     const { data } = req.body;
     const { character_id } = data;
 
