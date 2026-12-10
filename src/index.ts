@@ -203,7 +203,7 @@ app.post("/battle", async (req, res) => {
             curses: data.curses,
             equipmets: data.equipmets
         };
-        
+
         const existing = await prisma.character.findFirst({
             where: {
                 round: game.round,
@@ -213,15 +213,15 @@ app.post("/battle", async (req, res) => {
             }
         });
 
-        if(!existing){
+        if (!existing) {
             await prisma.character.create({
                 data: {
                     round: game.round,
-                data: saveCharacterData
+                    data: saveCharacterData
                 }
             });
         }
-        
+
 
         await prisma.game.update({
             where: {
